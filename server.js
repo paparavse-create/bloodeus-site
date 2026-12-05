@@ -55,4 +55,10 @@ app.listen(PORT, () => {
   console.log(`🌐 Сайт: http://localhost:${PORT}`);
 });
 
-client.login(process.env.DISCORD_TOKEN);
+if (!process.env.DISCORD_TOKEN || !process.env.GUILD_ID) {
+  console.warn('DISCORD_TOKEN или GUILD_ID не заданы: статистика Discord отключена, сайт работает.');
+} else {
+  client.login(process.env.DISCORD_TOKEN).catch(err => {
+    console.error('Ошибка входа в Discord:', err.message);
+  });
+}
