@@ -255,32 +255,26 @@
   <h2 class="stitle reveal">📸 Галерея</h2>
   <p class="ssub reveal">Атмосфера нашего сервера</p>
   <div class="gallery reveal">
-    <!-- Твои картинки. Если файла нет - сработает onerror и покажет красивую заглушку -->
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="og-image.jpg" alt="Наш баннер" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ff2a55%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Наш Баннер (файл не найден)</text></svg>'">
       <span>Наш баннер</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23a020f0%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Арты Участников</text></svg>" alt="Арты участников">
       <span>Арты участников</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%2300e5ff%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Игровые Моменты</text></svg>" alt="Игровые моменты">
       <span>Игровые моменты</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="vois.jpg" alt="Голосовые моменты" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ffd700%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Голосовые (файл не найден)</text></svg>'">
       <span>Голосовые моменты</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ff2a55%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Турниры</text></svg>" alt="Турниры">
       <span>Турниры</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23a020f0%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Атмосфера</text></svg>" alt="Атмосфера">
       <span>Атмосфера</span>
@@ -470,7 +464,7 @@ setTimeout(() => {
     setT('totalCount', d.total ?? 0);
     setT('statOnline', d.online ?? 0);
     setT('statTotal', d.total ?? 0);
-    setT('statChannels', d.channels ?? 0);
+    setT('statChannels', d.visibleChannels ?? 0);
     setT('statMessages', (d.messages ?? 0).toLocaleString('ru-RU'));
     setT('rTotal', d.total ?? '—');
     setT('rOnline', d.online ?? '—');
@@ -480,9 +474,9 @@ setTimeout(() => {
     setT('rMonthMsgs', (d.monthMessages ?? '—').toLocaleString());
     setT('rVoiceHours', d.voiceHours ? d.voiceHours + 'ч' : '—');
     setT('rTopChannel', d.topChannel ?? '—');
-    setT('rNewMembers', d.newMembers ?? '—');
-    setT('rGrowth', d.growth ?? '—');
-    setT('rActiveDays', d.activeDays ?? '—');
+    setT('rNewMembers', d.newMembers ?? 0);
+    setT('rGrowth', (d.total && d.newMembers ? '+' + Math.round((d.newMembers / d.total) * 100) : 0) + '%');
+    setT('rActiveDays', d.activeDays ?? 1);
     setT('rSession', d.avgSession ?? '—');
     setT('yMembers', (d.total ?? 0).toLocaleString());
     setT('yMessages', (d.messages ?? 0).toLocaleString());
