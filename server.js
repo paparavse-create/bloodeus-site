@@ -136,4 +136,10 @@ app.use(express.static(path.join(__dirname)));
 app.use(express.json());
 
 app.listen(PORT, () => console.log(`🌐 Порт: ${PORT}`));
-client.login(process.env.DISCORD_TOKEN);
+if (!process.env.DISCORD_TOKEN) {
+  console.warn('DISCORD_TOKEN не задан: Discord-бот отключён, сайт работает.');
+} else {
+  client.login(process.env.DISCORD_TOKEN).catch(err => {
+    console.error('Ошибка входа в Discord:', err.message);
+  });
+}
