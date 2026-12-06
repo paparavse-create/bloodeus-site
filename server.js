@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json()); // ВАЖНО: для парсинга JSON в запросах магазина
 app.use(express.static(path.join(__dirname))); // Раздача HTML/CSS файлов
 
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT || 3000; // Railway обычно использует 3000 или динамический PORT
 
 // Подключение к Discord
 const client = new Client({
@@ -180,5 +180,5 @@ app.get('/api/stats', (req, res) => {
 });
 
 // Запуск сервера
-app.listen(PORT, () => console.log(`🌐 Сайт доступен на порту: ${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`🌐 Сайт доступен на порту: ${PORT}`));
 client.login(process.env.DISCORD_TOKEN);
