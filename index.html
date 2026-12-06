@@ -193,6 +193,8 @@
 <div id="progress"></div>
 <canvas id="particles"></canvas>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<!-- Интерактивная сетка -->
+<canvas id="gridCanvas" style="position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.3;"></canvas>
 
 <nav>
   <div class="logo">🩸 Bloodeus</div>
@@ -402,7 +404,86 @@ setTimeout(() => {
     emailjs.init(EMAILJS_PUBLIC_KEY);
   }
 
-  // ЛОГИКА БАМПА
+  // === 1. МАГНИТНЫЕ КНОПКИ ===
+  const magneticBtns = document.querySelectorAll('.discord-btn, .bump-btn, .download-btn');
+  magneticBtns.forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  // === 2. ИНТЕРАКТИВНАЯ СЕТКА НА ФОНЕ ===
+  try {
+    const canvas = document.getElementById('gridCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let mouse = { x: -1000, y: -1000 };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('mousemove', e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
+    });
+
+    const spacing = 40; 
+    let time = 0;
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, width, height);
+      time += 0.05;
+
+      for (let x = 0; x < width; x += spacing) {
+        for (let y = 0; y < height; y += spacing) {
+          const dx = mouse.x - x;
+          const dy = mouse.y - y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          const maxDist = 250;
+          let offsetX = 0;
+          let offsetY = 0;
+          let size = 1;
+          let opacity = 0.1;
+
+          if (dist < maxDist) {
+            const force = (maxDist - dist) / maxDist;
+            const angle = Math.atan2(dy, dx);
+            offsetX = Math.cos(angle) * force * 20;
+            offsetY = Math.sin(angle) * force * 20;
+            size = 1 + force * 2;
+            opacity = 0.1 + force * 0.8;
+          }
+
+          // Пульсация сетки
+          size += Math.sin(time + x * 0.01 + y * 0.01) * 0.5;
+
+          ctx.beginPath();
+          ctx.arc(x + offsetX, y + offsetY, size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 42, 85, ${opacity})`; // Красный цвет сетки
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(drawGrid);
+    }
+    drawGrid();
+  } catch(e) { console.warn("Ошибка сетки:", e); }
+
+  // === 3. ЛОГИКА БАМПА ===
   window.bumpServer = function() {
     const btn = document.getElementById('bumpBtn');
     if (btn.disabled) return;
@@ -522,7 +603,7 @@ setTimeout(() => {
   updateNYTimer();
   setInterval(updateNYTimer, 1000);
 
-  // Визуальные эффекты
+  // Курсор
   try{
     const dot=document.querySelector('.cd'), ring=document.querySelector('.cr');
     let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
@@ -534,6 +615,7 @@ setTimeout(() => {
     });
   }catch(e){}
 
+  // Искры на фоне
   try{
     const c=document.getElementById('particles'),x=c.getContext('2d');
     let ps=[];
@@ -543,6 +625,7 @@ setTimeout(() => {
     (function loop(){ x.clearRect(0,0,c.width,c.height); ps.forEach(p=>{ p.y+=p.vy;p.x+=p.vx; if(p.y>c.height){p.y=-10;p.x=Math.random()*c.width} x.beginPath(); x.arc(p.x,p.y,p.s,0,Math.PI*2); x.fillStyle='rgba('+p.col+','+p.o+')'; x.shadowColor='rgba('+p.col+',.8)'; x.shadowBlur=8; x.fill(); }); x.shadowBlur=0; requestAnimationFrame(loop); })();
   }catch(e){}
 
+  // Скролл и анимации
   try{
     const prog=document.getElementById('progress'),nav=document.querySelector('nav');
     addEventListener('scroll',()=>{ const st=scrollY,dh=document.documentElement.scrollHeight-innerHeight; prog.style.width=(st/dh*100)+'%'; nav.classList.toggle('scrolled',st>50); });
@@ -550,12 +633,14 @@ setTimeout(() => {
     document.querySelectorAll('.card,.reveal').forEach(el=>io.observe(el));
   }catch(e){}
 
+  // Бургер
   try{
     const b=document.getElementById('burger'),m=document.getElementById('menu');
     b.onclick=()=>m.classList.toggle('open');
     m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.classList.remove('open'));
   }catch(e){}
 
+  // Форма
   try{
     const f=document.getElementById('form'),s=document.getElementById('fstat'),btn=document.getElementById('submitBtn');
     f.onsubmit=e=>{
@@ -572,6 +657,7 @@ setTimeout(() => {
     };
   }catch(e){}
 
+  // Наверх
   try{
     const b=document.getElementById('toTop');
     addEventListener('scroll',()=>b.classList.toggle('show',scrollY>400));
