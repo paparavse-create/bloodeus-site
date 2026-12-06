@@ -2,125 +2,138 @@ require('dotenv').config();
 const express = require('express');
 const { Client, GatewayIntentBits, Partials, ChannelType } = require('discord.js');
 const path = require('path');
+const axios = require('axios'); // Понадобится для запросов к Discord API
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 
 const client = new Client({
   intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMembers,
-    GatewayIntentBits.GuildPresences,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent,
-    GatewayIntentBits.GuildVoiceStates
+    GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildPresences, GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent, GatewayIntentBits.GuildVoiceStates
   ],
-  partials: [Partials.GuildMember, Partials.User, Partials.Channel, Partials.Message]
+  partials: [Partials.GuildMember, Partials.User]
 });
 
-// База данных в оперативной памяти
-let stats = {
-  online: 0, total: 0, visibleChannels: 0, messages: 0,
-  voiceHours: 0, monthMessages: 0, newMembers: 0,
-  topChannel: '—', updatedAt: 0
+// === БАЗА ДАННЫХ (В ПАМЯТИ) ===
+const db = {
+  users: {}, // { discordId: { coins: 100, lastBonus: 0, roles: [] } }
+  shop: [
+    { id: 'vampire', name: '🧛 Вампир', price: 100, roleId: 'ID_РОЛИ_ВАМПИР' },
+    { id: 'dark_lord', name: '🖤 Повелитель тьмы', price: 500, roleId: 'ID_РОЛИ_ПОВЕЛИТЕЛЬ' },
+    { id: 'blood_moon', name: '🌑 Кровавая луна', price: 1000, roleId: 'ID_РОЛИ_ЛУНА' }
+  ]
 };
 
-let channelMessageCounts = {}; // Счетчик сообщений по каналам
-let voiceJoinTimes = new Map(); // Время захода в голосовой канал
-let sessionStartTime = Date.now(); // Время запуска бота
-let monthsMessages = 0;
-let newMembersCounter = 0;
+let stats = { online: 0, total: 0, visibleChannels: 0, messages: 0, voiceHours: 0, monthMessages: 0, newMembers: 0, topChannel: '—', updatedAt: 0 };
+let channelMessageCounts = {};
+let voiceJoinTimes = new Map();
 
-client.once('ready', async () => {
-  console.log(`✅ Бот запущен как ${client.user.tag}`);
-  await updateStats();
-  setInterval(updateStats, 60000);
+// === АВТОРИЗАЦИЯ DISCORD ===
+app.get('/api/auth/login', (req, res) => {
+  const url = `https://discord.com/api/oauth2/authorize?client_id=${process.env.CLIENT_ID}&redirect_uri=${encodeURIComponent(process.env.BASE_URL + '/api/auth/callback')}&response_type=code&scope=identify`;
+  res.redirect(url);
 });
 
-// Слушаем сообщения (для топа каналов и подсчета)
-client.on('messageCreate', message => {
-  if (message.author.bot || !message.guild) return;
-  
-  stats.messages++;
-  monthsMessages++;
-  
-  // Запоминаем активность канала
-  const chName = message.channel.name || 'unknown';
-  channelMessageCounts[chName] = (channelMessageCounts[chName] || 0) + 1;
-  
-  // Ищем самый популярный канал
-  let max = 0, topCh = '—';
-  for (const [name, count] of Object.entries(channelMessageCounts)) {
-    if (count > max) { max = count; topCh = `#${name}`; }
-  }
-  stats.topChannel = topCh;
-});
+app.get('/api/auth/callback', async (req, res) => {
+  const code = req.query.code;
+  if (!code) return res.redirect('/');
 
-// Слушаем голосовые каналы (для подсчета часов)
-client.on('voiceStateUpdate', (oldState, newState) => {
-  const memberId = newState.id;
-  
-  // Зашел в канал
-  if (!oldState.channelId && newState.channelId) {
-    voiceJoinTimes.set(memberId, Date.now());
-  }
-  // Вышел из канала
-  else if (oldState.channelId && !newState.channelId) {
-    const joinTime = voiceJoinTimes.get(memberId);
-    if (joinTime) {
-      const hours = (Date.now() - joinTime) / 1000 / 60 / 60;
-      stats.voiceHours = Math.round((stats.voiceHours + hours) * 10) / 10;
-      voiceJoinTimes.delete(memberId);
+  try {
+    // Меняем код на токен
+    const tokenRes = await axios.post('https://discord.com/api/oauth2/token', new URLSearchParams({
+      client_id: process.env.CLIENT_ID,
+      client_secret: process.env.CLIENT_SECRET,
+      grant_type: 'authorization_code',
+      code: code,
+      redirect_uri: process.env.BASE_URL + '/api/auth/callback'
+    }), { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+
+    // Получаем данные пользователя
+    const userRes = await axios.get('https://discord.com/api/users/@me', {
+      headers: { Authorization: `Bearer ${tokenRes.data.access_token}` }
+    });
+
+    const user = userRes.data;
+    
+    // Создаем пользователя в базе, если его нет
+    if (!db.users[user.id]) {
+      db.users[user.id] = { coins: 100, lastBonus: 0, roles: [], username: user.username };
     }
+
+    // Отдаем данные на сайт (в реальном проекте тут нужно выдавать JWT токен, но для примера сойдет)
+    res.redirect(`/shop.html?userId=${user.id}`);
+  } catch (err) {
+    console.error('Auth Error:', err);
+    res.redirect('/');
   }
 });
 
-// Слушаем новых участников
-client.on('guildMemberAdd', member => {
-  if (member.guild.id === process.env.GUILD_ID) {
-    newMembersCounter++;
-    stats.newMembers = newMembersCounter;
+// === API МАГАЗИНА ===
+app.get('/api/shop', (req, res) => res.json(db.shop));
+
+app.get('/api/user/:id', (req, res) => {
+  const user = db.users[req.params.id] || { coins: 0, roles: [] };
+  res.json(user);
+});
+
+app.post('/api/bonus/:id', (req, res) => {
+  const user = db.users[req.params.id];
+  if (!user) return res.status(404).json({ error: 'User not found' });
+  
+  const now = Date.now();
+  if (now - user.lastBonus < 24 * 60 * 60 * 1000) {
+    return res.status(400).json({ error: 'Бонус уже собран сегодня' });
+  }
+  
+  user.coins += 10;
+  user.lastBonus = now;
+  res.json({ success: true, coins: user.coins });
+});
+
+app.post('/api/buy/:id', async (req, res) => {
+  const { itemId } = req.body;
+  const user = db.users[req.params.id];
+  const item = db.shop.find(i => i.id === itemId);
+
+  if (!user || !item) return res.status(404).json({ error: 'Не найдено' });
+  if (user.coins < item.price) return res.status(400).json({ error: 'Недостаточно монет' });
+  if (user.roles.includes(item.roleId)) return res.status(400).json({ error: 'Уже куплено' });
+
+  try {
+    // Выдаем роль в Discord
+    const guild = client.guilds.cache.get(process.env.GUILD_ID);
+    const member = await guild.members.fetch(req.params.id);
+    await member.roles.add(item.roleId);
+
+    user.coins -= item.price;
+    user.roles.push(item.roleId);
+    res.json({ success: true, coins: user.coins });
+  } catch (err) {
+    res.status(500).json({ error: 'Ошибка выдачи роли' });
   }
 });
+
+// === ОСТАЛЬНОЙ КОД (СТАТИСТИКА И БОТ) ===
+client.once('ready', async () => { console.log(`✅ Бот в сети: ${client.user.tag}`); await updateStats(); setInterval(updateStats, 60000); });
+client.on('messageCreate', message => { if (message.author.bot || !message.guild) return; stats.messages++; monthsMessages++; let ch = message.channel.name; channelMessageCounts[ch] = (channelMessageCounts[ch] || 0) + 1; let max=0, top='—'; for(const[n,c] of Object.entries(channelMessageCounts)){ if(c>max){max=c;top='#'+n;} } stats.topChannel=top; });
+client.on('voiceStateUpdate', (o,n) => { if(!o.channelId && n.channelId) voiceJoinTimes.set(n.id,Date.now()); else if(o.channelId && !n.channelId){ const t=voiceJoinTimes.get(n.id); if(t){ stats.voiceHours=Math.round((stats.voiceHours+(Date.now()-t)/3600000)*10)/10; voiceJoinTimes.delete(n.id); } } });
+client.on('guildMemberAdd', m => { if(m.guild.id===process.env.GUILD_ID){ stats.newMembers=(stats.newMembers||0)+1; } });
 
 async function updateStats() {
   try {
     const guild = await client.guilds.fetch(process.env.GUILD_ID);
-    await guild.members.fetch(); 
-    
-    // Считаем только видимые текстовые и голосовые каналы (без категорий и тредов)
-    const visibleChannels = guild.channels.cache.filter(c => 
-      (c.type === ChannelType.GuildText || c.type === ChannelType.GuildVoice || c.type === ChannelType.GuildAnnouncement) &&
-      c.viewable === true // Только те, которые видит бот/участники
-    ).size;
-
-    stats.total = guild.memberCount;
-    stats.online = guild.presences.cache.filter(p =>
-      ['online', 'idle', 'dnd'].includes(p.status)
-    ).size;
-    stats.visibleChannels = visibleChannels;
-    stats.monthMessages = monthsMessages;
-    stats.updatedAt = Date.now();
-
-    // Считаем среднюю длину сессии (просто для красоты, время работы бота)
-    const hoursSinceStart = Math.floor((Date.now() - sessionStartTime) / 1000 / 60 / 60);
-    stats.avgSession = hoursSinceStart > 0 ? `${hoursSinceStart}ч` : '0ч';
-
-    console.log(`📊 Обновлено: ${stats.online}/${stats.total}, Видимых каналов: ${visibleChannels}`);
-  } catch (err) {
-    console.error('Ошибка обновления:', err.message);
-  }
+    await guild.members.fetch();
+    const visible = guild.channels.cache.filter(c => (c.type === ChannelType.GuildText || c.type === ChannelType.GuildVoice) && c.viewable).size;
+    stats.total = guild.memberCount; stats.online = guild.presences.cache.filter(p => ['online','idle','dnd'].includes(p.status)).size;
+    stats.visibleChannels = visible; stats.updatedAt = Date.now();
+  } catch(e){}
 }
 
-app.get('/api/stats', (req, res) => {
-  res.set('Access-Control-Allow-Origin', '*');
-  res.json(stats);
-});
-
+app.get('/api/stats', (req, res) => { res.set('Access-Control-Allow-Origin','*'); res.json(stats); });
 app.use(express.static(path.join(__dirname)));
+app.use(express.json());
 
-app.listen(PORT, () => {
-  console.log(`🌐 Сайт доступен на порту: ${PORT}`);
-});
-
+app.listen(PORT, () => console.log(`🌐 Порт: ${PORT}`));
 client.login(process.env.DISCORD_TOKEN);
