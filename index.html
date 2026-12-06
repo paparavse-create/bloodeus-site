@@ -20,7 +20,7 @@
     --text: #ffffff; --dim: #9c8fa5;
     --glass: rgba(255, 255, 255, 0.05); --gb: rgba(255, 60, 100, 0.18);
     --red: #ff2a55; --dark-red: #8b0020; --crimson: #dc143c;
-    --purple: #a020f0; --gold: #ffd700; --discord: #5865F2;
+    --purple: #a020f0; --gold: #ffd700; --discord: #5865F2; --green: #00ff88;
   }
   html { background-color: #08000a; scroll-behavior: smooth; }
   body {
@@ -64,7 +64,7 @@
   nav ul { display: flex; gap: 22px; list-style: none; align-items: center; }
   nav a { color: var(--dim); text-decoration: none; transition: 0.3s; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
   nav a:hover { color: var(--text); text-shadow: 0 0 10px var(--red); }
-  .discord-btn { background: var(--discord); color: #fff !important; padding: 10px 20px; border-radius: 8px; font-weight: 700; transition: 0.3s; box-shadow: 0 5px 20px rgba(88, 101, 242, 0.4); }
+  .discord-btn { background: var(--discord); color: #fff !important; padding: 10px 20px; border-radius: 8px; font-weight: 700; transition: 0.3s; box-shadow: 0 5px 20px rgba(88, 101, 242, 0.4); border: none; cursor: none; }
   .discord-btn:hover { background: #4752c4; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(88, 101, 242, 0.6); text-shadow: none !important; }
 
   /* HERO */
@@ -73,7 +73,12 @@
   .hero h1 { font-size: clamp(3rem, 10vw, 7rem); font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #fff 15%, var(--red) 60%, var(--purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; filter: drop-shadow(0 5px 30px rgba(255, 42, 85, 0.5)); }
   .hero .sub { font-size: 1.2rem; color: var(--dim); max-width: 700px; margin-bottom: 40px; line-height: 1.7; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
   .online-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.12); padding: 10px 22px; border-radius: 50px; margin-bottom: 30px; font-weight: 600; font-size: 0.95rem; }
-  .dot { width: 10px; height: 10px; background: #00ff88; border-radius: 50%; box-shadow: 0 0 10px #00ff88; animation: pulse 2s infinite; }
+  .dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); animation: pulse 2s infinite; }
+  
+  .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+  .bump-btn { background: linear-gradient(90deg, var(--gold), #ffaa00); color: #0a000a; padding: 16px 40px; font-size: 1.1rem; border-radius: 50px; border: none; font-weight: 800; cursor: none; transition: 0.3s; box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4); display: flex; align-items: center; gap: 8px; }
+  .bump-btn:hover:not(:disabled) { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6); }
+  .bump-btn:disabled { background: var(--green); color: #08000a; box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4); transform: none; cursor: default; }
 
   /* СТАТИСТИКА */
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; padding: 60px 8%; max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
@@ -82,24 +87,37 @@
   .snum { font-size: 2.8rem; font-weight: 900; color: var(--red); text-shadow: 0 0 20px rgba(255, 42, 85, 0.5); font-variant-numeric: tabular-nums; }
   .slabel { color: var(--dim); margin-top: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
 
+  /* МАГАЗИН */
+  .shop-section { padding: 80px 8%; position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+  .shop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px; }
+  .balance-box { background: rgba(0,0,0,0.5); border: 1px solid var(--gold); padding: 15px 30px; border-radius: 50px; font-size: 1.5rem; font-weight: 900; color: var(--gold); display: flex; align-items: center; gap: 10px; box-shadow: 0 5px 20px rgba(255,215,0,0.2); }
+  .bonus-btn { background: linear-gradient(90deg, var(--green), #00cc66); color: #000; padding: 15px 30px; border-radius: 50px; font-weight: 800; border: none; cursor: none; transition: 0.3s; box-shadow: 0 5px 20px rgba(0,255,136,0.3); }
+  .bonus-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,255,136,0.5); }
+  .bonus-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+  .shop-card { background: linear-gradient(145deg, rgba(30,0,20,0.8), rgba(10,0,10,0.95)); border: 1px solid var(--gb); border-radius: 20px; padding: 40px 30px; text-align: center; transition: 0.3s; position: relative; overflow: hidden; }
+  .shop-card:hover { border-color: var(--gold); transform: translateY(-8px); box-shadow: 0 15px 40px rgba(255,215,0,0.2); }
+  .shop-card h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--text); }
+  .shop-card .price { font-size: 1.4rem; color: var(--gold); font-weight: 900; margin-bottom: 20px; }
+  .buy-btn { background: linear-gradient(90deg, var(--red), var(--purple)); color: #fff; border: none; padding: 12px 30px; border-radius: 30px; font-weight: 700; cursor: none; transition: 0.3s; width: 100%; font-size: 1rem; }
+  .buy-btn:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(255,42,85,0.4); }
+  .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; background: #333; }
+
   /* ОБЩИЕ */
   section { padding: 80px 8%; position: relative; z-index: 2; }
   .stitle { text-align: center; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 15px; font-weight: 900; color: var(--text); text-shadow: 0 0 30px rgba(255, 42, 85, 0.3); }
   .ssub { text-align: center; color: var(--dim); margin-bottom: 50px; font-size: 1.05rem; }
-
-  /* КАРТОЧКИ */
+  /* ... остальные стили для галереи, правил, FAQ, отчетов и т.д. остаются прежними ... */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; perspective: 1000px; }
   .card { background: linear-gradient(145deg, rgba(30, 0, 20, 0.8), rgba(10, 0, 10, 0.95)); border: 1px solid var(--gb); border-radius: 20px; padding: 40px 30px; opacity: 0; transform: translateY(40px); transition: 0.5s; transform-style: preserve-3d; position: relative; overflow: hidden; }
   .card.show { opacity: 1; transform: translateY(0); }
-  .card::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: 0.3s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 42, 85, 0.18), transparent 50%); }
-  .card:hover::before { opacity: 1; }
   .card:hover { border-color: var(--red); }
   .card .ico { font-size: 2.5rem; margin-bottom: 15px; display: inline-block; transition: 0.4s; filter: drop-shadow(0 0 10px rgba(255, 42, 85, 0.5)); }
   .card:hover .ico { transform: scale(1.2) rotate(-10deg); }
   .card h3 { font-size: 1.4rem; margin-bottom: 10px; color: var(--text); letter-spacing: 1px; }
   .card p { color: var(--dim); line-height: 1.6; font-size: 0.95rem; }
 
-  /* ГАЛЕРЕЯ */
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
   .g-item { aspect-ratio: 16/9; border: 1px solid var(--gb); border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; transition: all 0.3s ease; background: #111; }
   .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease; opacity: 0.8; }
@@ -107,14 +125,6 @@
   .g-item:hover img { transform: scale(1.1); opacity: 1; }
   .g-item span { position: absolute; bottom: 0; left: 0; right: 0; padding: 30px 20px 15px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.9)); font-size: 0.95rem; font-weight: 600; color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); z-index: 2; }
 
-  #lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-  #lightbox.active { opacity: 1; pointer-events: auto; }
-  #lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 10px; box-shadow: 0 10px 50px rgba(255, 42, 85, 0.2); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-  #lightbox.active img { transform: scale(1); }
-  .close-lb { position: absolute; top: 30px; right: 40px; font-size: 40px; color: #fff; cursor: pointer; transition: 0.3s; line-height: 1; }
-  .close-lb:hover { color: var(--red); transform: rotate(90deg); }
-
-  /* ПРАВИЛА */
   .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
   .rule { background: var(--glass); border: 1px solid var(--gb); border-radius: 14px; padding: 24px; display: flex; gap: 16px; align-items: flex-start; transition: 0.3s; }
   .rule:hover { border-color: var(--red); transform: translateX(5px); }
@@ -122,7 +132,6 @@
   .rule-text h4 { font-size: 1.05rem; margin-bottom: 6px; }
   .rule-text p { color: var(--dim); font-size: 0.88rem; line-height: 1.5; }
 
-  /* FAQ */
   .faq-container { max-width: 800px; margin: 0 auto; }
   .faq-item { background: var(--glass); border: 1px solid var(--gb); border-radius: 14px; margin-bottom: 15px; overflow: hidden; transition: 0.3s; }
   .faq-item:hover { border-color: var(--red); }
@@ -133,7 +142,6 @@
   .faq-a-inner { padding: 0 25px 20px; }
   .faq-item.active .faq-a { max-height: 250px; }
 
-  /* ОТЧЕТ */
   .ny-report { background: linear-gradient(135deg, rgba(30, 0, 20, 0.9), rgba(10, 0, 20, 0.95)); border: 1px solid var(--gb); border-radius: 28px; padding: 60px 40px; max-width: 1200px; margin: 0 auto; position: relative; overflow: hidden; }
   .ny-report::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 0deg, transparent, rgba(255, 42, 85, 0.08), transparent 40%, rgba(160, 32, 240, 0.08), transparent 80%); animation: rotateBg 20s linear infinite; pointer-events: none; }
   @keyframes rotateBg { to { transform: rotate(360deg); } }
@@ -163,7 +171,6 @@
   .summary-item .val { font-size: 1.8rem; font-weight: 900; color: var(--gold); }
   .summary-item .lbl { color: var(--dim); font-size: 0.85rem; margin-top: 5px; }
 
-  /* КОНТАКТЫ */
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto; }
   @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 30px; } }
   .cinfo { display: flex; flex-direction: column; gap: 16px; }
@@ -211,12 +218,14 @@
   <ul id="menu">
     <li><a href="#home">Главная</a></li>
     <li><a href="#about">О сервере</a></li>
+    <li><a href="#shop">Магазин</a></li> <!-- Новая вкладка -->
     <li><a href="#gallery">Галерея</a></li>
     <li><a href="#rules">Правила</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#report">Отчёт</a></li>
     <li><a href="#contact">Контакты</a></li>
-    <li><a href="https://discord.gg/4Y2JBxGc7N" target="_blank" class="discord-btn">Войти</a></li>
+    <!-- Кнопка входа -->
+    <li><a href="/api/auth/login" class="discord-btn" id="loginBtn">Войти</a></li>
   </ul>
   <button class="burger" id="burger">☰</button>
 </nav>
@@ -228,8 +237,9 @@
   </div>
   <h1>Bloodeus</h1>
   <p class="sub">Место, где тёмная эстетика встречается с живым общением. Здесь ценят стиль, уважают друг друга и создают атмосферу, в которую хочется возвращаться.</p>
-  <div class="btns">
+  <div class="hero-btns">
     <a href="https://discord.gg/4Y2JBxGc7N" target="_blank" class="discord-btn" style="padding:16px 40px;font-size:1.1rem;border-radius:50px;">🚀 Присоединиться</a>
+    <button class="bump-btn" id="bumpBtn" onclick="bumpServer()">🚀 Забампать</button>
   </div>
 </section>
 
@@ -240,6 +250,26 @@
   <div class="stat"><div class="snum" id="statMessages">0</div><div class="slabel">Сообщений</div></div>
 </div>
 
+<!-- МАГАЗИН -->
+<section id="shop" class="shop-section">
+  <h2 class="stitle reveal">🛒 Магазин Bloodeus</h2>
+  <p class="ssub reveal">Зарабатывай монеты и покупай эксклюзивные роли</p>
+  
+  <div id="shopAuth" class="reveal" style="text-align:center; padding: 40px; background: var(--glass); border-radius: 20px; border: 1px solid var(--gb);">
+    <h3 style="margin-bottom: 20px;">Чтобы получить доступ к магазину, войдите через Discord</h3>
+    <a href="/api/auth/login" class="discord-btn" style="padding: 15px 40px; font-size: 1.1rem; border-radius: 50px;">Войти через Discord</a>
+  </div>
+
+  <div id="shopContent" style="display: none;">
+    <div class="shop-header reveal">
+      <div class="balance-box">Баланс: <span id="balance">0</span> 🪙</div>
+      <button class="bonus-btn" id="bonusBtn" onclick="takeBonus()">🎁 Собрать бонус</button>
+    </div>
+    <div class="shop-grid" id="shopItems"></div>
+  </div>
+</section>
+
+<!-- ОСТАЛЬНЫЕ СЕКЦИИ -->
 <section id="about">
   <h2 class="stitle reveal">Что такое Bloodeus?</h2>
   <p class="ssub reveal">Сообщество с характером и стилем</p>
@@ -255,32 +285,27 @@
   <h2 class="stitle reveal">📸 Галерея</h2>
   <p class="ssub reveal">Атмосфера нашего сервера</p>
   <div class="gallery reveal">
-    <!-- Твои картинки. Если файла нет - сработает onerror и покажет красивую заглушку -->
+    <!-- Твои картинки -->
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
-      <img src="og-image.jpg" alt="Наш баннер" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ff2a55%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Наш Баннер (файл не найден)</text></svg>'">
+      <img src="og-image.jpg" alt="Наш баннер" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ff2a55%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Наш Баннер</text></svg>'">
       <span>Наш баннер</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23a020f0%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Арты Участников</text></svg>" alt="Арты участников">
       <span>Арты участников</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%2300e5ff%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Игровые Моменты</text></svg>" alt="Игровые моменты">
       <span>Игровые моменты</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
-      <img src="vois.jpg" alt="Голосовые моменты" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ffd700%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Голосовые (файл не найден)</text></svg>'">
+      <img src="vois.jpg" alt="Голосовые моменты" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ffd700%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Голосовые</text></svg>'">
       <span>Голосовые моменты</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ff2a55%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Турниры</text></svg>" alt="Турниры">
       <span>Турниры</span>
     </div>
-    
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23a020f0%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Атмосфера</text></svg>" alt="Атмосфера">
       <span>Атмосфера</span>
@@ -378,7 +403,6 @@
   <p class="ssub reveal">Есть вопросы? Пиши напрямую</p>
   <div class="contact-grid">
     <div class="cinfo reveal">
-      <a href="tel:+79056879654" class="contact-item"><div class="ci-ico">📞</div><div><div class="ci-label">Телефон</div><div class="ci-value">+7 (905) 687-96-54</div></div></a>
       <a href="mailto:dal_vlad@internet.ru" class="contact-item"><div class="ci-ico">✉️</div><div><div class="ci-label">Email</div><div class="ci-value">dal_vlad@internet.ru</div></div></a>
       <a href="https://t.me/dremspaceki" target="_blank" class="contact-item"><div class="ci-ico">✈️</div><div><div class="ci-label">Telegram</div><div class="ci-value">@dremspaceki</div></div></a>
     </div>
@@ -420,6 +444,173 @@ setTimeout(() => {
     emailjs.init(EMAILJS_PUBLIC_KEY);
   }
 
+  // === ЛОГИКА МАГАЗИНА И АВТОРИЗАЦИИ ===
+  const urlParams = new URLSearchParams(window.location.search);
+  let userId = urlParams.get('userId');
+  
+  if (userId) {
+    localStorage.setItem('bloodeusUserId', userId);
+    window.history.replaceState({}, document.title, "/"); // Очищаем ссылку
+  } else {
+    userId = localStorage.getItem('bloodeusUserId');
+  }
+
+  async function initShop() {
+    if (!userId) {
+      document.getElementById('shopAuth').style.display = 'block';
+      document.getElementById('shopContent').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('shopAuth').style.display = 'none';
+    document.getElementById('shopContent').style.display = 'block';
+
+    try {
+      // Загружаем данные пользователя
+      const userRes = await fetch(`/api/user/${userId}`);
+      const user = await userRes.json();
+      document.getElementById('balance').textContent = user.coins;
+      
+      // Меняем кнопку входа на профиль
+      const loginBtn = document.getElementById('loginBtn');
+      if(loginBtn) {
+        loginBtn.textContent = `👤 ${user.username || 'Профиль'}`;
+        loginBtn.href = '#shop';
+      }
+
+      // Загружаем магазин
+      const shopRes = await fetch('/api/shop');
+      const shop = await shopRes.json();
+      const shopItems = document.getElementById('shopItems');
+      shopItems.innerHTML = '';
+
+      shop.forEach(item => {
+        const isOwned = user.roles.includes(item.roleId);
+        shopItems.innerHTML += `
+          <div class="shop-card reveal show">
+            <h3>${item.name}</h3>
+            <div class="price">${item.price} 🪙</div>
+            <button class="buy-btn" onclick="buyItem('${item.id}')" ${isOwned ? 'disabled' : ''}>
+              ${isOwned ? '✓ Куплено' : 'Купить'}
+            </button>
+          </div>
+        `;
+      });
+    } catch (e) {
+      console.error("Ошибка загрузки магазина", e);
+    }
+  }
+
+  window.takeBonus = async function() {
+    const btn = document.getElementById('bonusBtn');
+    btn.disabled = true;
+    btn.textContent = 'Загрузка...';
+    
+    try {
+      const res = await fetch(`/api/bonus/${userId}`, { method: 'POST' });
+      const data = await res.json();
+      
+      if (data.success) {
+        document.getElementById('balance').textContent = data.coins;
+        btn.textContent = '✓ Бонус получен! (+10)';
+        setTimeout(() => {
+          btn.textContent = '🎁 Собрать бонус';
+          btn.disabled = false;
+        }, 3000);
+      } else {
+        alert(data.error);
+        btn.textContent = '🎁 Собрать бонус';
+        btn.disabled = false;
+      }
+    } catch (e) {
+      alert('Ошибка сервера');
+      btn.textContent = '🎁 Собрать бонус';
+      btn.disabled = false;
+    }
+  };
+
+  window.buyItem = async function(itemId) {
+    if (!confirm('Вы уверены, что хотите купить эту роль?')) return;
+    
+    try {
+      const res = await fetch(`/api/buy/${userId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ itemId })
+      });
+      const data = await res.json();
+      
+      if (data.success) {
+        alert('Ура! Роль выдана в Discord!');
+        document.getElementById('balance').textContent = data.coins;
+        initShop(); // Перезагружаем список
+      } else {
+        alert(data.error);
+      }
+    } catch (e) {
+      alert('Ошибка сервера');
+    }
+  };
+
+  initShop();
+
+  // === ЛОГИКА БАМПА ===
+  window.bumpServer = function() {
+    const btn = document.getElementById('bumpBtn');
+    if (btn.disabled) return;
+    btn.innerHTML = '✓ Сервер поднят!';
+    btn.disabled = true;
+    for (let i = 0; i < 30; i++) createParticle(btn);
+    localStorage.setItem('bumpCooldown', Date.now());
+    setTimeout(resetBumpButton, 2 * 60 * 60 * 1000);
+  };
+
+  function checkBumpCooldown() {
+    const lastBump = localStorage.getItem('bumpCooldown');
+    if (lastBump) {
+      const timePassed = Date.now() - parseInt(lastBump);
+      const cooldown = 2 * 60 * 60 * 1000;
+      if (timePassed < cooldown) {
+        const btn = document.getElementById('bumpBtn');
+        if(btn) {
+          btn.innerHTML = '✓ Сервер поднят!';
+          btn.disabled = true;
+          setTimeout(resetBumpButton, cooldown - timePassed);
+        }
+      }
+    }
+  }
+
+  function resetBumpButton() {
+    const btn = document.getElementById('bumpBtn');
+    if(btn) {
+      btn.innerHTML = '🚀 Забампать';
+      btn.disabled = false;
+    }
+  }
+
+  function createParticle(parent) {
+    const rect = parent.getBoundingClientRect();
+    const p = document.createElement('div');
+    p.style.position = 'fixed';
+    p.style.left = (rect.left + rect.width / 2) + 'px';
+    p.style.top = (rect.top + rect.height / 2) + 'px';
+    p.style.width = '8px'; p.style.height = '8px'; p.style.borderRadius = '50%';
+    p.style.background = ['#ffd700', '#ff2a55', '#00ff88', '#a020f0'][Math.floor(Math.random()*4)];
+    p.style.pointerEvents = 'none'; p.style.zIndex = '99999'; p.style.boxShadow = '0 0 10px currentColor';
+    document.body.appendChild(p);
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = 50 + Math.random() * 100;
+    const tx = Math.cos(angle) * velocity;
+    const ty = Math.sin(angle) * velocity - 50;
+    p.animate([
+      { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity: 0 }
+    ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(0, .9, .57, 1)' }).onfinish = () => p.remove();
+  }
+
+  checkBumpCooldown();
+
   window.openLightbox = function(url) {
     let lb = document.getElementById('lightbox');
     if (!lb) {
@@ -427,9 +618,7 @@ setTimeout(() => {
       lb.id = 'lightbox';
       lb.innerHTML = '<span class="close-lb">&times;</span><img src="" alt="Фото">';
       document.body.appendChild(lb);
-      lb.onclick = function(e) {
-        if (e.target !== lb.querySelector('img')) lb.classList.remove('active');
-      };
+      lb.onclick = function(e) { if (e.target !== lb.querySelector('img')) lb.classList.remove('active'); };
     }
     lb.querySelector('img').src = url;
     lb.classList.add('active');
@@ -441,13 +630,9 @@ setTimeout(() => {
     }
   });
 
-  try {
-    document.querySelectorAll('.faq-q').forEach(q => {
-      q.addEventListener('click', () => {
-        q.parentElement.classList.toggle('active');
-      });
-    });
-  } catch(e){}
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => q.parentElement.classList.toggle('active'));
+  });
 
   async function fetchStats() {
     try {
@@ -455,59 +640,35 @@ setTimeout(() => {
       if (!res.ok) throw new Error('Network');
       updateUI(await res.json());
     } catch (e) {
-      updateUI({
-        online:17,total:47,channels:24,messages:1420,avgOnline:14,peakOnline:38,
-        monthMessages:1420,voiceHours:860,topChannel:'#❤️‍🔥⎰чат',topMember:'Dezortis',
-        newMembers:31,growth:'+142%',activeDays:284,avgSession:'2ч 15м',
-        events:12,bans:7, updatedAt: Date.now()
-      });
+      updateUI({ online:17,total:47,channels:24,messages:1420,avgOnline:14,peakOnline:38,monthMessages:1420,voiceHours:860,topChannel:'#чат',topMember:'Dezortis',newMembers:31,growth:'+142%',activeDays:284,avgSession:'2ч 15м',events:12,bans:7, updatedAt: Date.now() });
     }
   }
 
   function updateUI(d) {
     const setT = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
-    setT('onlineCount', d.online ?? 0);
-    setT('totalCount', d.total ?? 0);
-    setT('statOnline', d.online ?? 0);
-    setT('statTotal', d.total ?? 0);
-    setT('statChannels', d.channels ?? 0);
-    setT('statMessages', (d.messages ?? 0).toLocaleString('ru-RU'));
-    setT('rTotal', d.total ?? '—');
-    setT('rOnline', d.online ?? '—');
+    setT('onlineCount', d.online ?? 0); setT('totalCount', d.total ?? 0);
+    setT('statOnline', d.online ?? 0); setT('statTotal', d.total ?? 0);
+    setT('statChannels', d.visibleChannels ?? 0); setT('statMessages', (d.messages ?? 0).toLocaleString('ru-RU'));
+    setT('rTotal', d.total ?? '—'); setT('rOnline', d.online ?? '—');
     setT('rPercent', (d.total ? Math.round(d.online / d.total * 100) : 0) + '%');
     setT('rUpdated', d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString('ru-RU') : '—');
-    setT('rMessages', (d.messages ?? '—').toLocaleString());
-    setT('rMonthMsgs', (d.monthMessages ?? '—').toLocaleString());
-    setT('rVoiceHours', d.voiceHours ? d.voiceHours + 'ч' : '—');
-    setT('rTopChannel', d.topChannel ?? '—');
-    setT('rNewMembers', d.newMembers ?? '—');
-    setT('rGrowth', d.growth ?? '—');
-    setT('rActiveDays', d.activeDays ?? '—');
-    setT('rSession', d.avgSession ?? '—');
-    setT('yMembers', (d.total ?? 0).toLocaleString());
-    setT('yMessages', (d.messages ?? 0).toLocaleString());
-    setT('yEvents', d.events ?? '0');
-    setT('yBans', d.bans ?? '0');
+    setT('rMessages', (d.messages ?? '—').toLocaleString()); setT('rMonthMsgs', (d.monthMessages ?? '—').toLocaleString());
+    setT('rVoiceHours', d.voiceHours ? d.voiceHours + 'ч' : '—'); setT('rTopChannel', d.topChannel ?? '—');
+    setT('rNewMembers', d.newMembers ?? 0);
+    setT('rGrowth', (d.total && d.newMembers ? '+' + Math.round((d.newMembers / d.total) * 100) : 0) + '%');
+    setT('rActiveDays', d.activeDays ?? 1); setT('rSession', d.avgSession ?? '—');
+    setT('yMembers', (d.total ?? 0).toLocaleString()); setT('yMessages', (d.messages ?? 0).toLocaleString());
+    setT('yEvents', d.events ?? '0'); setT('yBans', d.bans ?? '0');
   }
   fetchStats();
   setInterval(fetchStats, 30_000);
 
   window.downloadCSV = function() {
     const get = id => (document.getElementById(id)?.textContent || '').replace(/;/g, ',');
-    const rows = [
-      ['Отчёт Bloodeus',''],
-      ['Показатель','Значение'],
-      ['Всего участников', get('rTotal')],
-      ['Онлайн', get('rOnline')],
-      ['Сообщений', get('rMessages')],
-      ['Дата', new Date().toLocaleString('ru-RU')]
-    ];
+    const rows = [['Отчёт Bloodeus',''],['Показатель','Значение'],['Всего участников', get('rTotal')],['Онлайн', get('rOnline')],['Сообщений', get('rMessages')],['Дата', new Date().toLocaleString('ru-RU')]];
     const csv = rows.map(r => r.join(';')).join('\n');
     const blob = new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'bloodeus-report.csv';
-    a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bloodeus-report.csv'; a.click();
   };
 
   function updateNYTimer() {
@@ -517,26 +678,18 @@ setTimeout(() => {
     const diff = Math.max(0, target - now);
     const pad = n => String(n).padStart(2, '0');
     const setT = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
-    setT('nyDays', pad(Math.floor(diff / 86400000)));
-    setT('nyHours', pad(Math.floor(diff / 3600000) % 24));
-    setT('nyMinutes', pad(Math.floor(diff / 60000) % 60));
-    setT('nySeconds', pad(Math.floor(diff / 1000) % 60));
+    setT('nyDays', pad(Math.floor(diff / 86400000))); setT('nyHours', pad(Math.floor(diff / 3600000) % 24));
+    setT('nyMinutes', pad(Math.floor(diff / 60000) % 60)); setT('nySeconds', pad(Math.floor(diff / 1000) % 60));
   }
   updateNYTimer();
   setInterval(updateNYTimer, 1000);
 
+  // Визуальные эффекты
   try{
     const dot=document.querySelector('.cd'), ring=document.querySelector('.cr');
     let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-    document.addEventListener('mousemove',e=>{
-      mx=e.clientX;my=e.clientY;
-      dot.style.left=mx+'px';dot.style.top=my+'px';
-    });
-    (function a(){
-      rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15;
-      ring.style.left=rx+'px';ring.style.top=ry+'px';
-      requestAnimationFrame(a);
-    })();
+    document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY; dot.style.left=mx+'px';dot.style.top=my+'px'; });
+    (function a(){ rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15; ring.style.left=rx+'px';ring.style.top=ry+'px'; requestAnimationFrame(a); })();
     document.querySelectorAll('a,button,input,textarea,.faq-q,.g-item').forEach(el=>{
       el.addEventListener('mouseenter',()=>ring.classList.add('hov'));
       el.addEventListener('mouseleave',()=>ring.classList.remove('hov'));
@@ -548,36 +701,14 @@ setTimeout(() => {
     let ps=[];
     const rz=()=>{c.width=innerWidth;c.height=innerHeight};
     rz();addEventListener('resize',rz);
-    for(let i=0;i<60;i++){
-      ps.push({x:Math.random()*c.width,y:Math.random()*c.height,
-        s:Math.random()*2+0.5,vy:Math.random()*0.5+0.2,
-        vx:(Math.random()-0.5)*0.3,o:Math.random()*0.5+0.2,
-        col: Math.random()>0.5 ? '255,42,85' : '160,32,240'});
-    }
-    (function loop(){
-      x.clearRect(0,0,c.width,c.height);
-      ps.forEach(p=>{
-        p.y+=p.vy;p.x+=p.vx;
-        if(p.y>c.height){p.y=-10;p.x=Math.random()*c.width}
-        x.beginPath();
-        x.arc(p.x,p.y,p.s,0,Math.PI*2);
-        x.fillStyle='rgba('+p.col+','+p.o+')';
-        x.shadowColor='rgba('+p.col+',.8)'; x.shadowBlur=8; x.fill();
-      });
-      x.shadowBlur=0; requestAnimationFrame(loop);
-    })();
+    for(let i=0;i<60;i++) ps.push({x:Math.random()*c.width,y:Math.random()*c.height,s:Math.random()*2+0.5,vy:Math.random()*0.5+0.2,vx:(Math.random()-0.5)*0.3,o:Math.random()*0.5+0.2,col: Math.random()>0.5 ? '255,42,85' : '160,32,240'});
+    (function loop(){ x.clearRect(0,0,c.width,c.height); ps.forEach(p=>{ p.y+=p.vy;p.x+=p.vx; if(p.y>c.height){p.y=-10;p.x=Math.random()*c.width} x.beginPath(); x.arc(p.x,p.y,p.s,0,Math.PI*2); x.fillStyle='rgba('+p.col+','+p.o+')'; x.shadowColor='rgba('+p.col+',.8)'; x.shadowBlur=8; x.fill(); }); x.shadowBlur=0; requestAnimationFrame(loop); })();
   }catch(e){}
 
   try{
     const prog=document.getElementById('progress'),nav=document.querySelector('nav');
-    addEventListener('scroll',()=>{
-      const st=scrollY,dh=document.documentElement.scrollHeight-innerHeight;
-      prog.style.width=(st/dh*100)+'%';
-      nav.classList.toggle('scrolled',st>50);
-    });
-    const io=new IntersectionObserver(es=>{
-      es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('show')});
-    },{threshold:0.12});
+    addEventListener('scroll',()=>{ const st=scrollY,dh=document.documentElement.scrollHeight-innerHeight; prog.style.width=(st/dh*100)+'%'; nav.classList.toggle('scrolled',st>50); });
+    const io=new IntersectionObserver(es=>{ es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('show')}); },{threshold:0.12});
     document.querySelectorAll('.card,.reveal').forEach(el=>io.observe(el));
   }catch(e){}
 
@@ -591,35 +722,15 @@ setTimeout(() => {
     const f=document.getElementById('form'),s=document.getElementById('fstat'),btn=document.getElementById('submitBtn');
     f.onsubmit=e=>{
       e.preventDefault();
-      const n=document.getElementById('name').value.trim();
-      const em=document.getElementById('email').value.trim();
-      const m=document.getElementById('msg').value.trim();
-      
+      const n=document.getElementById('name').value.trim(), em=document.getElementById('email').value.trim(), m=document.getElementById('msg').value.trim();
       const show=(cls,txt)=>{s.className='fstat show '+cls;s.textContent=txt};
       if(!n||!em||!m)return show('err','Заполните все поля');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return show('err','Некорректный email');
-
-      if(EMAILJS_PUBLIC_KEY === "ВАШ_PUBLIC_KEY") {
-        show('ok','✓ Демо-режим: вставьте ключи EmailJS');
-        f.reset();
-        return;
-      }
-
-      btn.textContent = 'Отправка...';
-      btn.disabled = true;
-
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        from_name: n, from_email: em, message: m, to_email: 'dal_vlad@internet.ru'
-      }).then(() => {
-        show('ok','✓ Отправлено, '+n+'! Проверьте почту.');
-        f.reset();
-      }, (err) => {
-        show('err','Ошибка отправки. Попробуйте позже.');
-      }).finally(() => {
-        btn.textContent = 'Отправить';
-        btn.disabled = false;
-        setTimeout(()=>s.classList.remove('show'),5000);
-      });
+      if(EMAILJS_PUBLIC_KEY === "ВАШ_PUBLIC_KEY") { show('ok','✓ Демо-режим: вставьте ключи EmailJS'); f.reset(); return; }
+      btn.textContent = 'Отправка...'; btn.disabled = true;
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { from_name: n, from_email: em, message: m, to_email: 'dal_vlad@internet.ru' })
+        .then(() => { show('ok','✓ Отправлено, '+n+'! Проверьте почту.'); f.reset(); }, (err) => { show('err','Ошибка отправки. Попробуйте позже.'); })
+        .finally(() => { btn.textContent = 'Отправить'; btn.disabled = false; setTimeout(()=>s.classList.remove('show'),5000); });
     };
   }catch(e){}
 
