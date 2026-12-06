@@ -62,8 +62,8 @@ app.get('/api/auth/callback', async (req, res) => {
       db.users[user.id] = { coins: 100, lastBonus: 0, roles: [], username: user.username };
     }
 
-    // Отдаем данные на сайт (в реальном проекте тут нужно выдавать JWT токен, но для примера сойдет)
-    res.redirect(`/shop.html?userId=${user.id}`);
+    // Возвращаем на главную страницу, передавая ID в ссылке
+    res.redirect(`/?userId=${user.id}`);
   } catch (err) {
     console.error('Auth Error:', err);
     res.redirect('/');
