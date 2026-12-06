@@ -11,7 +11,6 @@
 <meta property="og:description" content="Место, где тёмная эстетика встречается с живым общением.">
 <meta property="og:image" content="og-image.jpg">
 <meta property="og:type" content="website">
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -87,28 +86,10 @@
   .snum { font-size: 2.8rem; font-weight: 900; color: var(--red); text-shadow: 0 0 20px rgba(255, 42, 85, 0.5); font-variant-numeric: tabular-nums; }
   .slabel { color: var(--dim); margin-top: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
 
-  /* МАГАЗИН */
-  .shop-section { padding: 80px 8%; position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
-  .shop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px; }
-  .balance-box { background: rgba(0,0,0,0.5); border: 1px solid var(--gold); padding: 15px 30px; border-radius: 50px; font-size: 1.5rem; font-weight: 900; color: var(--gold); display: flex; align-items: center; gap: 10px; box-shadow: 0 5px 20px rgba(255,215,0,0.2); }
-  .bonus-btn { background: linear-gradient(90deg, var(--green), #00cc66); color: #000; padding: 15px 30px; border-radius: 50px; font-weight: 800; border: none; cursor: none; transition: 0.3s; box-shadow: 0 5px 20px rgba(0,255,136,0.3); }
-  .bonus-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,255,136,0.5); }
-  .bonus-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-  .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-  .shop-card { background: linear-gradient(145deg, rgba(30,0,20,0.8), rgba(10,0,10,0.95)); border: 1px solid var(--gb); border-radius: 20px; padding: 40px 30px; text-align: center; transition: 0.3s; position: relative; overflow: hidden; }
-  .shop-card:hover { border-color: var(--gold); transform: translateY(-8px); box-shadow: 0 15px 40px rgba(255,215,0,0.2); }
-  .shop-card h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--text); }
-  .shop-card .price { font-size: 1.4rem; color: var(--gold); font-weight: 900; margin-bottom: 20px; }
-  .buy-btn { background: linear-gradient(90deg, var(--red), var(--purple)); color: #fff; border: none; padding: 12px 30px; border-radius: 30px; font-weight: 700; cursor: none; transition: 0.3s; width: 100%; font-size: 1rem; }
-  .buy-btn:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(255,42,85,0.4); }
-  .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; background: #333; }
-
   /* ОБЩИЕ */
   section { padding: 80px 8%; position: relative; z-index: 2; }
   .stitle { text-align: center; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 15px; font-weight: 900; color: var(--text); text-shadow: 0 0 30px rgba(255, 42, 85, 0.3); }
   .ssub { text-align: center; color: var(--dim); margin-bottom: 50px; font-size: 1.05rem; }
-  /* ... остальные стили для галереи, правил, FAQ, отчетов и т.д. остаются прежними ... */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; perspective: 1000px; }
   .card { background: linear-gradient(145deg, rgba(30, 0, 20, 0.8), rgba(10, 0, 10, 0.95)); border: 1px solid var(--gb); border-radius: 20px; padding: 40px 30px; opacity: 0; transform: translateY(40px); transition: 0.5s; transform-style: preserve-3d; position: relative; overflow: hidden; }
   .card.show { opacity: 1; transform: translateY(0); }
@@ -218,14 +199,12 @@
   <ul id="menu">
     <li><a href="#home">Главная</a></li>
     <li><a href="#about">О сервере</a></li>
-    <li><a href="#shop">Магазин</a></li> <!-- Новая вкладка -->
     <li><a href="#gallery">Галерея</a></li>
     <li><a href="#rules">Правила</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#report">Отчёт</a></li>
     <li><a href="#contact">Контакты</a></li>
-    <!-- Кнопка входа -->
-    <li><a href="/api/auth/login" class="discord-btn" id="loginBtn">Войти</a></li>
+    <li><a href="https://discord.gg/4Y2JBxGc7N" target="_blank" class="discord-btn">Войти</a></li>
   </ul>
   <button class="burger" id="burger">☰</button>
 </nav>
@@ -250,26 +229,6 @@
   <div class="stat"><div class="snum" id="statMessages">0</div><div class="slabel">Сообщений</div></div>
 </div>
 
-<!-- МАГАЗИН -->
-<section id="shop" class="shop-section">
-  <h2 class="stitle reveal">🛒 Магазин Bloodeus</h2>
-  <p class="ssub reveal">Зарабатывай монеты и покупай эксклюзивные роли</p>
-  
-  <div id="shopAuth" class="reveal" style="text-align:center; padding: 40px; background: var(--glass); border-radius: 20px; border: 1px solid var(--gb);">
-    <h3 style="margin-bottom: 20px;">Чтобы получить доступ к магазину, войдите через Discord</h3>
-    <a href="/api/auth/login" class="discord-btn" style="padding: 15px 40px; font-size: 1.1rem; border-radius: 50px;">Войти через Discord</a>
-  </div>
-
-  <div id="shopContent" style="display: none;">
-    <div class="shop-header reveal">
-      <div class="balance-box">Баланс: <span id="balance">0</span> 🪙</div>
-      <button class="bonus-btn" id="bonusBtn" onclick="takeBonus()">🎁 Собрать бонус</button>
-    </div>
-    <div class="shop-grid" id="shopItems"></div>
-  </div>
-</section>
-
-<!-- ОСТАЛЬНЫЕ СЕКЦИИ -->
 <section id="about">
   <h2 class="stitle reveal">Что такое Bloodeus?</h2>
   <p class="ssub reveal">Сообщество с характером и стилем</p>
@@ -285,7 +244,6 @@
   <h2 class="stitle reveal">📸 Галерея</h2>
   <p class="ssub reveal">Атмосфера нашего сервера</p>
   <div class="gallery reveal">
-    <!-- Твои картинки -->
     <div class="g-item" onclick="openLightbox(this.querySelector('img').src)">
       <img src="og-image.jpg" alt="Наш баннер" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22338%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23200020%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2230%22 fill=%22%23ff2a55%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Наш Баннер</text></svg>'">
       <span>Наш баннер</span>
@@ -444,117 +402,7 @@ setTimeout(() => {
     emailjs.init(EMAILJS_PUBLIC_KEY);
   }
 
-  // === ЛОГИКА МАГАЗИНА И АВТОРИЗАЦИИ ===
-  const urlParams = new URLSearchParams(window.location.search);
-  let userId = urlParams.get('userId');
-  
-  if (userId) {
-    localStorage.setItem('bloodeusUserId', userId);
-    window.history.replaceState({}, document.title, "/"); // Очищаем ссылку
-  } else {
-    userId = localStorage.getItem('bloodeusUserId');
-  }
-
-  async function initShop() {
-    if (!userId) {
-      document.getElementById('shopAuth').style.display = 'block';
-      document.getElementById('shopContent').style.display = 'none';
-      return;
-    }
-
-    document.getElementById('shopAuth').style.display = 'none';
-    document.getElementById('shopContent').style.display = 'block';
-
-    try {
-      // Загружаем данные пользователя
-      const userRes = await fetch(`/api/user/${userId}`);
-      const user = await userRes.json();
-      document.getElementById('balance').textContent = user.coins;
-      
-      // Меняем кнопку входа на профиль
-      const loginBtn = document.getElementById('loginBtn');
-      if(loginBtn) {
-        loginBtn.textContent = `👤 ${user.username || 'Профиль'}`;
-        loginBtn.href = '#shop';
-      }
-
-      // Загружаем магазин
-      const shopRes = await fetch('/api/shop');
-      const shop = await shopRes.json();
-      const shopItems = document.getElementById('shopItems');
-      shopItems.innerHTML = '';
-
-      shop.forEach(item => {
-        const isOwned = user.roles.includes(item.roleId);
-        shopItems.innerHTML += `
-          <div class="shop-card reveal show">
-            <h3>${item.name}</h3>
-            <div class="price">${item.price} 🪙</div>
-            <button class="buy-btn" onclick="buyItem('${item.id}')" ${isOwned ? 'disabled' : ''}>
-              ${isOwned ? '✓ Куплено' : 'Купить'}
-            </button>
-          </div>
-        `;
-      });
-    } catch (e) {
-      console.error("Ошибка загрузки магазина", e);
-    }
-  }
-
-  window.takeBonus = async function() {
-    const btn = document.getElementById('bonusBtn');
-    btn.disabled = true;
-    btn.textContent = 'Загрузка...';
-    
-    try {
-      const res = await fetch(`/api/bonus/${userId}`, { method: 'POST' });
-      const data = await res.json();
-      
-      if (data.success) {
-        document.getElementById('balance').textContent = data.coins;
-        btn.textContent = '✓ Бонус получен! (+10)';
-        setTimeout(() => {
-          btn.textContent = '🎁 Собрать бонус';
-          btn.disabled = false;
-        }, 3000);
-      } else {
-        alert(data.error);
-        btn.textContent = '🎁 Собрать бонус';
-        btn.disabled = false;
-      }
-    } catch (e) {
-      alert('Ошибка сервера');
-      btn.textContent = '🎁 Собрать бонус';
-      btn.disabled = false;
-    }
-  };
-
-  window.buyItem = async function(itemId) {
-    if (!confirm('Вы уверены, что хотите купить эту роль?')) return;
-    
-    try {
-      const res = await fetch(`/api/buy/${userId}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ itemId })
-      });
-      const data = await res.json();
-      
-      if (data.success) {
-        alert('Ура! Роль выдана в Discord!');
-        document.getElementById('balance').textContent = data.coins;
-        initShop(); // Перезагружаем список
-      } else {
-        alert(data.error);
-      }
-    } catch (e) {
-      alert('Ошибка сервера');
-    }
-  };
-
-  initShop();
-
-  // === ЛОГИКА БАМПА ===
+  // ЛОГИКА БАМПА
   window.bumpServer = function() {
     const btn = document.getElementById('bumpBtn');
     if (btn.disabled) return;
@@ -583,26 +431,20 @@ setTimeout(() => {
 
   function resetBumpButton() {
     const btn = document.getElementById('bumpBtn');
-    if(btn) {
-      btn.innerHTML = '🚀 Забампать';
-      btn.disabled = false;
-    }
+    if(btn) { btn.innerHTML = '🚀 Забампать'; btn.disabled = false; }
   }
 
   function createParticle(parent) {
     const rect = parent.getBoundingClientRect();
     const p = document.createElement('div');
-    p.style.position = 'fixed';
-    p.style.left = (rect.left + rect.width / 2) + 'px';
-    p.style.top = (rect.top + rect.height / 2) + 'px';
+    p.style.position = 'fixed'; p.style.left = (rect.left + rect.width / 2) + 'px'; p.style.top = (rect.top + rect.height / 2) + 'px';
     p.style.width = '8px'; p.style.height = '8px'; p.style.borderRadius = '50%';
     p.style.background = ['#ffd700', '#ff2a55', '#00ff88', '#a020f0'][Math.floor(Math.random()*4)];
     p.style.pointerEvents = 'none'; p.style.zIndex = '99999'; p.style.boxShadow = '0 0 10px currentColor';
     document.body.appendChild(p);
     const angle = Math.random() * Math.PI * 2;
     const velocity = 50 + Math.random() * 100;
-    const tx = Math.cos(angle) * velocity;
-    const ty = Math.sin(angle) * velocity - 50;
+    const tx = Math.cos(angle) * velocity; const ty = Math.sin(angle) * velocity - 50;
     p.animate([
       { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
       { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity: 0 }
@@ -614,20 +456,15 @@ setTimeout(() => {
   window.openLightbox = function(url) {
     let lb = document.getElementById('lightbox');
     if (!lb) {
-      lb = document.createElement('div');
-      lb.id = 'lightbox';
+      lb = document.createElement('div'); lb.id = 'lightbox';
       lb.innerHTML = '<span class="close-lb">&times;</span><img src="" alt="Фото">';
       document.body.appendChild(lb);
       lb.onclick = function(e) { if (e.target !== lb.querySelector('img')) lb.classList.remove('active'); };
     }
-    lb.querySelector('img').src = url;
-    lb.classList.add('active');
+    lb.querySelector('img').src = url; lb.classList.add('active');
   };
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      const lb = document.getElementById('lightbox');
-      if (lb) lb.classList.remove('active');
-    }
+    if (e.key === 'Escape') { const lb = document.getElementById('lightbox'); if (lb) lb.classList.remove('active'); }
   });
 
   document.querySelectorAll('.faq-q').forEach(q => {
@@ -636,11 +473,12 @@ setTimeout(() => {
 
   async function fetchStats() {
     try {
-      const res = await fetch('/api/stats');
+      const res = await fetch('/api/stats'); // Если сайт без сервера, это выдаст ошибку, сработает catch
       if (!res.ok) throw new Error('Network');
       updateUI(await res.json());
     } catch (e) {
-      updateUI({ online:17,total:47,channels:24,messages:1420,avgOnline:14,peakOnline:38,monthMessages:1420,voiceHours:860,topChannel:'#чат',topMember:'Dezortis',newMembers:31,growth:'+142%',activeDays:284,avgSession:'2ч 15м',events:12,bans:7, updatedAt: Date.now() });
+      // Демо-данные на случай, если сервер недоступен
+      updateUI({ online:17,total:49,channels:24,messages:1420,avgOnline:14,peakOnline:38,monthMessages:1420,voiceHours:860,topChannel:'#чат',topMember:'Dezortis',newMembers:31,growth:'+142%',activeDays:284,avgSession:'2ч 15м',events:12,bans:7, updatedAt: Date.now() });
     }
   }
 
