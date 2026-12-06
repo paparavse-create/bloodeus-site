@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Магазин ролей ✦ Bloodeus</title>
+<style>
+  body { background: #08000a; color: #fff; font-family: 'Segoe UI', sans-serif; padding: 40px; text-align: center; }
+  .balance { font-size: 2rem; color: #ffd700; margin-bottom: 20px; }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+  .shop-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,42,85,0.2); border-radius: 20px; padding: 30px; transition: 0.3s; }
+  .shop-card:hover { border-color: #ff2a55; transform: translateY(-5px); }
+  .shop-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+  .shop-card .price { font-size: 1.2rem; color: #ffd700; margin-bottom: 20px; font-weight: bold; }
+  .buy-btn { background: linear-gradient(90deg, #ff2a55, #a020f0); color: #fff; border: none; padding: 12px 30px; border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; }
+  .buy-btn:hover { transform: scale(1.05); }
+  .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .bonus-btn { background: #00ff88; color: #000; border: none; padding: 15px 40px; border-radius: 30px; font-weight: bold; cursor: pointer; margin-top: 20px; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+  <h1>🛒 Магазин ролей</h1>
+  <div class="balance">Ваш баланс: <span id="balance">...</span> 🪙</div>
+  <button class="bonus-btn" id="bonusBtn" onclick="takeBonus()">🎁 Собрать бонус</button>
+
+  <div class="shop-grid" id="shop"></div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const userId = urlParams.get('userId');
+    
+    if (!userId) {
+      alert('Вы не авторизованы! Перенаправляем...');
+      window.location.href = '/api/auth/login';
+    }
+
+    async function loadData() {
+      // Загружаем баланс
+      const userRes = await fetch(`/api/user/${userId}`);
+      const user = await userRes.json();
+      document.getElementById('balance').textContent = user.coins;
+
+      // Загружаем магазин
+      const shopRes = await fetch('/api/shop');
+      const shop = await shopRes.json();
+      const shopDiv = document.getElementById('shop');
+      
+      shop.forEach(item => {
+        const isOwned = user.roles.includes(item.roleId);
+        shopDiv.innerHTML += `
+          <div class="shop-card">
+            <h3>${item.name}</h3>
+            <div class="price">${item.price} 🪙</div>
+            <button class="buy-btn" onclick="buy('${item.id}')" ${isOwned ? 'disabled' : ''}>
+              ${isOwned ? '✓ Куплено' : 'Купить'}
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    async function takeBonus() {
+      const res = await fetch(`/api/bonus/${userId}`, { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('balance').textContent = data.coins;
+        alert('Бонус получен! +10 монет');
+      } else {
+        alert(data.error);
+      }
+    }
+
+    async function buy(itemId) {
+      const res = await fetch(`/api/buy/${userId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ itemId })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert('Ура! Роль выдана в Discord!');
+        window.location.reload();
+      } else {
+        alert(data.error);
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
